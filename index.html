@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidkov, автовідповідач для OLX, що веде чати замість вас</title>
+<meta name="description" content="Бот для продавців OLX. Читає оголошення, відповідає покупцям у чаті, важливі питання передає вам у Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E14; --bg2:#11151D; --surface:#161B26; --surface2:#1C2230; --line:#262E3F;
+  --ink:#F2F5F8; --ink2:#C7CCD8; --muted:#8A93A6;
+  --teal:#2DD4BF; --teal2:#14B8A6; --indigo:#818CF8; --gold:#F4C95D;
+  --paper:#F7F8FA; --paper2:#FFFFFF; --ink3:#171C24;
+  --r:18px; --r2:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(45,212,191,.16),transparent 60%),
+  radial-gradient(800px 500px at 10% 0%,rgba(129,140,248,.12),transparent 60%),
+  var(--bg)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* header */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;background:rgba(11,14,20,.7);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,background .25s}
+header.nav.scrolled{border-color:rgba(255,255,255,.06);background:rgba(11,14,20,.85)}
+.nav-in{display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;color:#0B0E14;font-weight:800;font-size:.95rem;box-shadow:0 6px 18px -6px rgba(45,212,191,.5)}
+.nav-links{display:flex;gap:30px;margin-left:auto}
+.nav-links a{color:var(--ink2);font-size:.95rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.95rem;letter-spacing:-.005em;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn-primary{background:var(--teal);color:#0B0E14;box-shadow:0 8px 24px -10px rgba(45,212,191,.6)}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 12px 32px -10px rgba(45,212,191,.7)}
+.btn-ghost{border:1px solid rgba(255,255,255,.12);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(45,212,191,.5);color:var(--teal)}
+.btn-lg{padding:15px 28px;font-size:1.02rem;border-radius:14px}
+.burger{display:none;width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
+
+/* hero */
+.hero{padding:170px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:120px;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(45,212,191,.14),transparent 70%);transform:translateX(-50%);filter:blur(40px);z-index:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid rgba(45,212,191,.3);background:rgba(45,212,191,.07);color:var(--teal);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(45,212,191,.18)}50%{box-shadow:0 0 0 8px rgba(45,212,191,0)}}
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin-bottom:22px}
+h1 .hl{background:linear-gradient(120deg,var(--teal) 0%,var(--indigo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.hero p.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--ink2);max-width:540px;margin-bottom:36px;line-height:1.55}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.hero-meta strong{color:var(--ink);font-weight:600;display:block;font-size:1.15rem;margin-bottom:2px}
+
+/* chat mockup */
+.chat-wrap{position:relative;max-width:520px;margin-left:auto}
+.chat-wrap::before{content:'';position:absolute;inset:-30px;background:radial-gradient(circle at 30% 20%,rgba(45,212,191,.12),transparent 50%);filter:blur(30px);z-index:-1}
+.chat-card{background:linear-gradient(180deg,#171C27 0%,#0F1320 100%);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:0;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(45,212,191,.05) inset}
+.chat-head{padding:18px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02)}
+.chat-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;color:#0B0E14;font-weight:800;font-size:.95rem;position:relative;flex-shrink:0}
+.chat-avatar::after{content:'';position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #0F1320}
+.chat-info{flex:1;min-width:0}
+.chat-name{font-weight:700;font-size:.98rem;margin-bottom:2px}
+.chat-sub{font-size:.78rem;color:var(--muted)}
+.chat-status{display:inline-flex;align-items:center;gap:5px;color:#22C55E;font-size:.78rem;font-weight:600}
+.chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.chat-body{padding:22px;display:flex;flex-direction:column;gap:10px;min-height:340px;max-height:380px;overflow:hidden;position:relative}
+.chat-body::after{content:'';position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(180deg,transparent,#0F1320);pointer-events:none}
+.msg{max-width:80%;padding:10px 14px;border-radius:18px;font-size:.9rem;line-height:1.4;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s}
+.msg.in{opacity:1;transform:translateY(0) scale(1)}
+.msg.buyer{background:rgba(255,255,255,.07);color:var(--ink);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.bot{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#0B0E14;align-self:flex-end;border-bottom-right-radius:6px;font-weight:500;box-shadow:0 6px 18px -8px rgba(45,212,191,.4)}
+.msg.meta{align-self:center;background:rgba(129,140,248,.12);color:var(--indigo);font-size:.76rem;padding:6px 12px;border-radius:99px;font-weight:600}
+.typing{align-self:flex-end;background:rgba(45,212,191,.15);padding:12px 16px;border-radius:18px;border-bottom-right-radius:6px;display:none;align-items:center;gap:5px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chat-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);color:var(--muted);font-size:.8rem}
+.chat-foot .led{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite;flex-shrink:0}
+.chat-tag{position:absolute;top:-18px;right:-18px;background:linear-gradient(135deg,var(--indigo),var(--teal));color:#0B0E14;padding:8px 14px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px -10px rgba(45,212,191,.4);transform:rotate(8deg)}
+
+/* sections */
+section{padding:100px 0;position:relative}
+.section-light{background:var(--paper);color:var(--ink3)}
+.section-light .eyebrow{background:rgba(45,212,191,.08);border-color:rgba(45,212,191,.3)}
+.section-light h2{color:var(--ink3)}
+.section-light p{color:#3F4754}
+.section-light .card{background:#fff;border:1px solid #E5E8EE;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.section-head{text-align:center;max-width:760px;margin:0 auto 60px}
+.section-head.left{text-align:left;margin-left:0}
+h2{font-family:'Unbounded',sans-serif;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;font-weight:700}
+.lead-sm{font-size:1.05rem;color:var(--ink2);max-width:620px;margin:0 auto;line-height:1.55}
+.section-light .lead-sm{color:#3F4754}
+
+/* feature cards */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:28px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.35)}
+.card-ico{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(129,140,248,.12));display:grid;place-items:center;margin-bottom:18px;color:var(--teal)}
+.card-ico svg{width:26px;height:26px;stroke-width:1.8}
+.card h3{font-family:'Unbounded',sans-serif;font-size:1.1rem;margin-bottom:10px;letter-spacing:-.01em;font-weight:600}
+.card p{color:var(--ink2);font-size:.92rem;line-height:1.55}
+.section-light .card p{color:#3F4754}
+
+/* control section with phone mockup */
+.control{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%);position:relative;overflow:hidden}
+.control::before{content:'';position:absolute;top:0;right:-200px;width:600px;height:100%;background:radial-gradient(circle,rgba(45,212,191,.08),transparent 60%);filter:blur(40px)}
+.control-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.control-list{display:flex;flex-direction:column;gap:28px;margin-top:36px}
+.ctrl{display:flex;gap:20px;align-items:flex-start}
+.ctrl-ico{flex-shrink:0;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;color:#0B0E14}
+.ctrl-ico svg{width:24px;height:24px;stroke-width:2.2}
+.ctrl h4{font-family:'Unbounded',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.ctrl p{color:var(--ink2);font-size:.93rem;line-height:1.55}
+.ctrl.highlight{background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(129,140,248,.04));padding:18px;border-radius:16px;border:1px solid rgba(45,212,191,.18)}
+
+/* phone mockup */
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.phone{position:relative;width:300px;height:600px;background:linear-gradient(160deg,#1A1F2C,#0B0E14);border-radius:42px;padding:12px;box-shadow:0 50px 100px -40px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone-screen{width:100%;height:100%;background:#17212B;border-radius:32px;overflow:hidden;position:relative}
+.phone-notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#0B0E14;border-radius:99px;z-index:2}
+.tg-head{padding:18px 16px 12px 16px;background:#17212B;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.04);margin-top:42px}
+.tg-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:grid;place-items:center;color:#0B0E14;font-weight:800;font-size:.7rem}
+.tg-name{font-weight:700;font-size:.88rem;color:#fff}
+.tg-online{font-size:.7rem;color:#7AAB7E}
+.tg-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.tg-msg{background:#182533;color:#E6E9EF;padding:8px 11px;border-radius:10px;border-bottom-left-radius:4px;font-size:.78rem;line-height:1.4;max-width:88%;opacity:0;animation:slidein .5s forwards}
+.tg-msg b{color:var(--teal)}
+@keyframes slidein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.tg-msg:nth-child(1){animation-delay:.4s}
+.tg-msg:nth-child(2){animation-delay:1.6s}
+.tg-msg:nth-child(3){animation-delay:2.8s}
+.tg-msg .btn{display:inline-block;margin-top:6px;background:var(--teal);color:#0B0E14;padding:6px 11px;border-radius:7px;font-size:.7rem;font-weight:700}
+.tg-msg .btn.alt{background:rgba(255,255,255,.08);color:#E6E9EF;margin-left:5px}
+.phone-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--teal);color:#0B0E14;padding:6px 14px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 28px -8px rgba(45,212,191,.5)}
+
+/* steps */
+.steps-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:24px;margin-top:30px}
+.step{display:flex;gap:22px;align-items:flex-start;padding:22px;border-radius:18px;background:#fff;border:1px solid #E5E8EE;transition:transform .25s,box-shadow .25s;position:relative}
+.step:hover{transform:translateX(4px);box-shadow:0 12px 30px -16px rgba(45,212,191,.25)}
+.step-num{flex-shrink:0;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--indigo));color:#fff;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.2rem;display:grid;place-items:center}
+.step h4{font-family:'Unbounded',sans-serif;font-size:1.05rem;margin-bottom:6px;font-weight:600;color:var(--ink3)}
+.step p{color:#3F4754;font-size:.93rem;line-height:1.55}
+.step-img{border-radius:24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.18);position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(129,140,248,.06))}
+.step-img img{width:100%;height:auto}
+.img-badge{position:absolute;bottom:18px;left:18px;background:rgba(11,14,20,.85);backdrop-filter:blur(10px);color:#fff;padding:8px 14px;border-radius:10px;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.img-badge .dot{width:7px;height:7px;border-radius:50%;background:#22C55E}
+
+/* tariffs */
+.tariffs{background:var(--bg);padding:110px 0}
+.tariffs .section-head{margin-bottom:50px}
+.tariff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1080px;margin:0 auto}
+.tariff{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px 30px;position:relative;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
+.tariff:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.tariff.featured{border-color:rgba(45,212,191,.5);background:linear-gradient(180deg,rgba(45,212,191,.06) 0%,var(--surface) 60%);box-shadow:0 20px 60px -30px rgba(45,212,191,.4)}
+.tariff-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--indigo));color:#0B0E14;padding:5px 14px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tariff h3{font-family:'Unbounded',sans-serif;font-size:1.2rem;margin-bottom:6px;font-weight:600}
+.tariff-price{font-family:'Unbounded',sans-serif;font-size:2.6rem;font-weight:700;letter-spacing:-.02em;line-height:1;margin:18px 0 6px}
+.tariff-price small{font-size:.95rem;color:var(--muted);font-weight:500}
+.tariff-period{color:var(--muted);font-size:.88rem;margin-bottom:24px}
+.tariff ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex:1}
+.tariff li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink2);line-height:1.45}
+.tariff li svg{flex-shrink:0;width:18px;height:18px;color:var(--teal);margin-top:2px}
+.tariff .btn{justify-content:center;width:100%}
+.tariff small.footnote{display:block;margin-top:18px;color:var(--muted);font-size:.78rem;text-align:center;line-height:1.5}
+.trial-note{text-align:center;margin-top:30px;color:var(--ink2);font-size:.95rem}
+.trial-note strong{color:var(--teal)}
+
+/* faq */
+.faq{display:grid;gap:14px;max-width:840px;margin:0 auto}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s}
+.faq details:hover{border-color:rgba(45,212,191,.3)}
+.faq summary{padding:20px 24px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:1.02rem;position:relative;transition:background .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:rgba(45,212,191,.03)}
+.faq summary::after{content:'';width:18px;height:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat center;transition:transform .3s;flex-shrink:0}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq-content{padding:0 24px 22px 24px;color:var(--ink2);font-size:.95rem;line-height:1.6}
+.faq-content strong{color:var(--ink)}
+
+/* CTA */
+.cta-band{padding:100px 0;background:
+  radial-gradient(800px 400px at 50% 50%,rgba(45,212,191,.18),transparent 60%),
+  linear-gradient(135deg,var(--bg) 0%,var(--bg2) 100%);text-align:center;position:relative;overflow:hidden}
+.cta-band h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:760px;margin:0 auto 18px}
+.cta-band p{color:var(--ink2);max-width:560px;margin:0 auto 32px;font-size:1.05rem}
+.cta-band .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-tiny{text-align:center;margin-top:30px;color:var(--muted);font-size:.85rem}
+
+/* footer */
+footer{padding:60px 0 30px;background:var(--bg);border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;margin-bottom:50px}
+.foot-logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1rem;margin-bottom:14px}
+.foot-tag{color:var(--muted);font-size:.88rem;line-height:1.55;max-width:300px}
+.foot-h{color:var(--ink);font-weight:700;font-size:.92rem;margin-bottom:14px;letter-spacing:.02em;text-transform:uppercase}
+.foot-links{display:flex;flex-direction:column;gap:9px}
+.foot-links a{color:var(--ink2);font-size:.9rem;transition:color .2s}
+.foot-links a:hover{color:var(--teal)}
+.foot-bottom{padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem}
+.foot-disclaimer{color:var(--muted);font-size:.78rem;line-height:1.55;max-width:620px;margin:0 auto 30px;text-align:center;font-style:italic}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.1s}
+.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}
+.reveal.d4{transition-delay:.4s}
+.reveal.d5{transition-delay:.5s}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .typing i{animation:none}
+  .eyebrow .dot{animation:none}
+  .chat-foot .led{animation:none}
+  .tg-msg{opacity:1;animation:none}
+}
+
+/* mobile */
+@media (max-width: 1080px){
+  .features{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.control-grid,.steps-grid{grid-template-columns:1fr;gap:50px}
+  .chat-wrap,.step-img{margin:0 auto}
+  .tariff-grid{grid-template-columns:1fr;max-width:480px}
+  .footer-grid{grid-template-columns:1fr;gap:40px}
+  .step-img{order:-1}
+}
+@media (max-width: 720px){
+  .nav-links,.nav-cta .btn:not(.btn-primary){display:none}
+  .nav-cta .btn-primary{display:inline-flex}
+  .burger{display:grid;place-items:center}
+  .features{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .hero{padding:130px 0 60px}
+  .chat-wrap{max-width:100%}
+  .phone{width:260px;height:520px}
+  .hero-meta{flex-direction:column;gap:16px}
+  h1{font-size:2.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (max-width: 480px){
+  .container{padding:0 18px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center}
+}
+.mobile-menu{display:none;position:fixed;inset:0 0 0 0;background:rgba(11,14,20,.96);backdrop-filter:blur(12px);z-index:49;padding:90px 24px 24px;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 0;font-size:1.1rem;border-bottom:1px solid var(--line);color:var(--ink)}
+.mobile-menu a:hover{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#" class="logo">
+      <span class="logo-mark">V</span>
+      <span>Vidkov</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Можливості</a>
+      <a href="#control">Контроль</a>
+      <a href="#how">Як це працює</a>
+      <a href="#tariffs">Тарифи</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://vidkov.com">Увійти</a>
+      <a class="btn btn-primary" href="https://vidkov.com">Створити акаунт</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" data-mob>Можливості</a>
+  <a href="#control" data-mob>Контроль</a>
+  <a href="#how" data-mob>Як це працює</a>
+  <a href="#tariffs" data-mob>Тарифи</a>
+  <a href="#faq" data-mob>Питання</a>
+  <a href="https://vidkov.com" data-mob style="color:var(--teal)">Увійти</a>
+  <a href="https://vidkov.com" data-mob style="color:var(--teal)">Створити акаунт</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow reveal"><i class="dot"></i>Автовідповідач для OLX</span>
+      <h1 class="reveal d1">Бот, який веде <span class="hl">чати OLX</span> замість вас</h1>
+      <p class="lead reveal d2">Vidkov читає ваші оголошення і відповідає покупцям у чаті за лічені секунди. Питання, де потрібне ваше рішення, приходять вам у Telegram.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary btn-lg" href="https://vidkov.com">Почати безкоштовно</a>
+        <a class="btn btn-ghost btn-lg" href="#tariffs">Подивитись тарифи</a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <div><strong>10</strong>безкоштовних відповідей</div>
+        <div><strong>24/7</strong>працює без вихідних</div>
+        <div><strong>0₴</strong>картка не потрібна</div>
+      </div>
+    </div>
+
+    <div class="chat-wrap reveal d2">
+      <div class="chat-tag">Демо</div>
+      <div class="chat-card">
+        <div class="chat-head">
+          <div class="chat-avatar">О</div>
+          <div class="chat-info">
+            <div class="chat-name">Олена, оголошення «Кросівки Nike 42»</div>
+            <div class="chat-status">покупець у чаті</div>
+          </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div class="msg meta" data-when="0">Нове повідомлення в чаті OLX</div>
+          <div class="msg buyer" data-when="400">Добрий день, це кросівки ще актуальні?</div>
+          <div class="msg bot" data-when="2200">Так, ще в наявності, 42 розмір. Стан ідеальний, коробка є.</div>
+          <div class="msg buyer" data-when="4400">а можна забрати сьогодні у Львові?</div>
+          <div class="msg bot" data-when="6400">Так, домовтесь про місце і час з продавцем. Передаю деталі у Telegram.</div>
+          <div class="msg buyer" data-when="9000">дякую, чекатиму</div>
+          <div class="msg bot" data-when="11000">Будь ласка. Якщо виникнуть інші питання, бот на зв'язку.</div>
+        </div>
+        <div class="chat-foot">
+          <span class="led"></span>
+          Бот Vidkov відповідає на основі оголошення
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-light" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal">Можливості</span>
+      <h2 class="reveal d1">Що вміє Vidkov</h2>
+      <p class="lead-sm reveal d2">Бот читає оголошення, запам'ятовує розмову, м'яко нагадує покупцям. Ви отримуєте тільки ті повідомлення, де потрібне ваше рішення.</p>
+    </div>
+    <div class="features">
+      <div class="card reveal">
+        <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>Швидка відповідь</h3>
+        <p>Бот реагує за секунди, поки покупець ще у чаті. Відповідає звичайною мовою і на основі вашого оголошення.</p>
+      </div>
+      <div class="card reveal d1">
+        <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Розуміє контекст</h3>
+        <p>Пам'ятає попередні повідомлення, розуміє суржик, скорочення і дрібні помилки. Продовжує саме ту тему, про яку йшлося.</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Повертає покупця</h3>
+        <p>Якщо покупець зникнув на півдорозі, Vidkov ненав'язливо нагадає про товар у вибраний вами час. Без тиску і без вигаданих обіцянок.</p>
+      </div>
+      <div class="card reveal d3">
+        <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3>Дані з оголошення</h3>
+        <p>Бот використовує ваш опис, фото і ціну. Не вигадує, не фантазує. Якщо в описі чогось немає, питання приходить вам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL -->
+<section class="control" id="control">
+  <div class="container control-grid">
+    <div>
+      <span class="eyebrow reveal">Контроль</span>
+      <h2 class="reveal d1">Ви керуєте важливим, бот керує рутиною</h2>
+      <p class="lead reveal d2" style="margin-top:14px">Знижки, торг, особисті умови бот не вирішує без вас. Все, що може створити проблеми, летить вам у Telegram як чернетка для підтвердження.</p>
+      <div class="control-list">
+        <div class="ctrl reveal">
+          <div class="ctrl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div><h4>Менше рутини</h4><p>Бот відповідає на повторні питання про наявність, комплект і доставку. Вам залишаються тільки нетипові випадки.</p></div>
+        </div>
+        <div class="ctrl reveal d1">
+          <div class="ctrl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h4>Швидша реакція</h4><p>Покупець отримує відповідь, поки ще в чаті. За статистикою сервісу це одна з найпомітніших різниць для продавця.</p></div>
+        </div>
+        <div class="ctrl reveal d2">
+          <div class="ctrl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <div><h4>Пам'ятає, про що ви говорили</h4><p>Якщо після розмови про товар покупець коротко питає про комплект, бот продовжує саме цю тему, не повертається на початок.</p></div>
+        </div>
+        <div class="ctrl highlight reveal d3">
+          <div class="ctrl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div><h4>Важливі рішення лишаються за вами</h4><p>Знижки, торг, особливі умови доставки без вашого підтвердження бот не вирішує. Чорнетка приходить вам у Telegram за секунду.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-wrap reveal d2">
+      <div class="phone-badge">Telegram</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="tg-head">
+            <div class="tg-avatar">V</div>
+            <div>
+              <div class="tg-name">Vidkov бот</div>
+              <div class="tg-online">онлайн</div>
+            </div>
+          </div>
+          <div class="tg-body">
+            <div class="tg-msg">Покупець у чаті OLX просить <b>знижку на доставку</b>. Потрібне ваше рішення.<br><span class="btn">Відкрити чернетку</span><span class="btn alt">Відхилити</span></div>
+            <div class="tg-msg"><b>Чорнетка відповіді</b><br>«Дякую за питання. Можемо обговорити варіанти доставки в Telegram або в чаті. Який спосіб зручніший?»<br><span class="btn">Надіслати</span><span class="btn alt">Змінити</span></div>
+            <div class="tg-msg">Бот продовжує вести чат, нічого не блокує. Ви в будь-який момент можете втрутитись.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section-light" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal">Як це працює</span>
+      <h2 class="reveal d1">Підключення за чотири кроки</h2>
+      <p class="lead-sm reveal d2">Жодних созвонів і інструкцій на годину. Зайшли через офіційну сторінку OLX, обрали оголошення, запустили.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div><h4>Створіть акаунт</h4><p>Реєстрація на vidkov.com. Картка не потрібна. Десять безкоштовних відповідей для знайомства.</p></div>
+        </div>
+        <div class="step reveal d1">
+          <div class="step-num">02</div>
+          <div><h4>Підключіть OLX</h4><p>Вхід проходить через офіційну сторінку OLX. Пароль ви вводите на самому OLX, ми отримуємо тільки зашифрований технічний ключ.</p></div>
+        </div>
+        <div class="step reveal d2">
+          <div class="step-num">03</div>
+          <div><h4>Оберіть режим</h4><p>Автоматичний для типових запитань або режим підтвердження, коли бот готує чернетку, а надсилаєте ви.</p></div>
+        </div>
+        <div class="step reveal d3">
+          <div class="step-num">04</div>
+          <div><h4>Отримуйте сповіщення</h4><p>Важливі питання приходять вам у Telegram. Решту бот закриває сам, навіть коли телефон лежить у шафці.</p></div>
+        </div>
+      </div>
+      <div class="step-img reveal d2">
+        <img src="img/team-meeting.jpg" alt="Команда обговорює робочі питання за столом" width="1200" height="800">
+        <div class="img-badge"><span class="dot"></span>Відповідайте з будь-якої точки</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section class="tariffs" id="tariffs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal">Тарифи</span>
+      <h2 class="reveal d1">Почніть без картки, тариф зміните пізніше</h2>
+      <p class="lead-sm reveal d2">Безкоштовний план дає десять відповідей, щоб побачити, як це працює у ваших чатах. Далі обираєте план під обсяг.</p>
+    </div>
+    <div class="tariff-grid">
+      <div class="tariff reveal">
+        <h3>Безкоштовний</h3>
+        <div class="tariff-price">0<small> грн</small></div>
+        <div class="tariff-period">назавжди, без картки</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>10 відповідей на місяць</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>1 акаунт OLX, 1 оголошення</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Сповіщення в Telegram</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Лише режим підтвердження</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://vidkov.com">Почати безкоштовно</a>
+      </div>
+      <div class="tariff featured reveal d1">
+        <div class="tariff-tag">Найчастіше обирають</div>
+        <h3>Про</h3>
+        <div class="tariff-price">450<small> грн</small></div>
+        <div class="tariff-period">за місяць</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>250 відповідей на місяць</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>5 акаунтів, 50 оголошень</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Автоматичний режим і підтвердження</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Нагадування тим, хто замовк</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Пошук в інтернеті</li>
+        </ul>
+        <a class="btn btn-primary" href="https://vidkov.com">Почати з Про</a>
+      </div>
+      <div class="tariff reveal d2">
+        <h3>Бізнес</h3>
+        <div class="tariff-price">3 000<small> грн</small></div>
+        <div class="tariff-period">за місяць</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>2 000 відповідей на місяць</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>50 акаунтів, 500 оголошень</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Автоматичний режим і підтвердження</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Усі можливості</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://vidkov.com">Почати з Бізнес</a>
+      </div>
+    </div>
+    <div class="tariff-grid" style="margin-top:22px">
+      <small class="footnote" style="grid-column:1 / -1;">Є також Старт за 250 грн і Магазин за 1 200 грн. Усі ліміти і порівняння зібрані на сторінці тарифів на vidkov.com.</small>
+    </div>
+    <p class="trial-note">Спробуйте <strong>безкоштовно</strong> десять відповідей, без прив'язки картки. Тариф зміните будь-коли.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-light" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow reveal">Питання</span>
+      <h2 class="reveal d1">Важливе перед підключенням</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>Чи безпечно давати доступ до свого OLX?</summary>
+        <div class="faq-content">Вхід проходить через <strong>офіційну сторінку OLX</strong>, тому пароль ви вводите на самому OLX, а не у нас. Ми отримуємо лише технічний ключ доступу, зберігаємо його в зашифрованому вигляді і використовуємо тільки для читання ваших чатів та надсилання відповідей. Відкликати доступ можна будь-коли з нашого кабінету або з налаштувань OLX.</div>
+      </details>
+      <details class="reveal d1">
+        <summary>А якщо бот напише покупцю дурницю?</summary>
+        <div class="faq-content">Спочатку можна ввімкнути <strong>режим підтвердження</strong>: бот готує чернетку, а надсилаєте її ви. Для відповідей використовуються доступні дані з оголошення, а приватні рішення продавця (знижки, торг, особисті умови) бот не бере на себе і одразу передає вам у Telegram.</div>
+      </details>
+      <details class="reveal d2">
+        <summary>Покупець зрозуміє, що це бот?</summary>
+        <div class="faq-content">Бот пише <strong>від вашого імені, звичайною мовою, короткими реченнями</strong>, як пише жива людина. Він не пояснює, як влаштована ваша відповідь, і не видає себе за людину. Формулювання можна налаштувати під ваш стиль, а відповіді будуються на основі вашого оголошення, налаштувань і доступних джерел.</div>
+      </details>
+      <details class="reveal d3">
+        <summary>Що станеться, коли ліміт відповідей закінчиться?</summary>
+        <div class="faq-content">Бот просто <strong>перестане надсилати повідомлення</strong> і одразу напише вам про це в Telegram. Жодне повідомлення покупця не зникає. Щойно першого числа ліміт оновиться, або ви перейдете на більший тариф, бот знову візьметься до справи.</div>
+      </details>
+      <details class="reveal d4">
+        <summary>Чи можна спочатку спробувати без оплати?</summary>
+        <div class="faq-content">Так. Безкоштовний план дає <strong>10 відповідей на місяць</strong>, одне оголошення і один акаунт OLX. Банківська картка не потрібна. Якщо сподобається, тариф зміните в кабінеті за хвилину.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container">
+    <h2 class="reveal">Менше рутини. Більше продажів.</h2>
+    <p class="reveal d1">Підключіть Vidkov до першого оголошення за хвилину. Десять безкоштовних відповідей, без прив'язки картки, вимкнути можна будь-коли.</p>
+    <div class="btns reveal d2">
+      <a class="btn btn-primary btn-lg" href="https://vidkov.com">Створити акаунт</a>
+      <a class="btn btn-ghost btn-lg" href="https://vidkov.com">Подивитись тарифи</a>
+    </div>
+    <p class="cta-tiny">Офіційний API OLX. Пароль залишається на OLX. Технічна підтримка в Telegram.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-disclaimer">Vidkov не пов'язаний із OLX Group і працює через офіційний API OLX.</div>
+    <div class="footer-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">V</span> Vidkov</div>
+        <div class="foot-tag">Автовідповідач для продавців на OLX. Бот читає оголошення, відповідає покупцям, а важливі рішення передає вам.</div>
+      </div>
+      <div>
+        <div class="foot-h">Продукт</div>
+        <div class="foot-links">
+          <a href="#features">Можливості</a>
+          <a href="#how">Як це працює</a>
+          <a href="#tariffs">Тарифи</a>
+          <a href="#faq">Питання</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h">Vidkov</div>
+        <div class="foot-links">
+          <a href="https://vidkov.com">Створити акаунт</a>
+          <a href="https://vidkov.com">Увійти</a>
+          <a href="https://vidkov.com">Документи</a>
+          <a href="https://vidkov.com">Конфіденційність</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Vidkov. Усі права захищено.</span>
+      <span>Зроблено в Україні.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Header scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }, {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobile = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobile.classList.toggle('open'));
+  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobile.classList.remove('open')));
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Chat mockup sequence
+  const msgs = document.querySelectorAll('#chatBody .msg');
+  msgs.forEach(m => m.classList.remove('in'));
+  let lastShown = -1;
+  const seq = Array.from(msgs).map((m, i) => ({el: m, when: parseInt(m.dataset.when || '0', 10)}));
+  function playChat(){
+    const now = performance.now() - start;
+    let last = -1;
+    for (let i = 0; i < seq.length; i++){
+      if (now >= seq[i].when){ seq[i].el.classList.add('in'); last = i; }
+      else break;
+    }
+    if (last !== lastShown && last >= 0) lastShown = last;
+    if (last >= seq.length - 1){
+      // restart after pause
+      setTimeout(() => {
+        msgs.forEach(m => m.classList.remove('in'));
+        lastShown = -1;
+        start = performance.now();
+      }, 6000);
+    } else {
+      requestAnimationFrame(playChat);
+    }
+  }
+  let start = performance.now();
+  requestAnimationFrame(playChat);
+})();
+</script>
+</body>
+</html>
