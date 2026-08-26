@@ -1,3 +1,8 @@
+# Local credentials — never publish these
 GITHUB_TOKEN.txt
+GITHUB/_TOKEN.txt
+_TOKEN.txt
+
+# Local tooling
+node_modules/
 .DS_Store
-Thumbs.db

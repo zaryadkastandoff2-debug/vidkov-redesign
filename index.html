@@ -3,186 +3,158 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Vidkov — автовідповідач для продавців на OLX. Менше рутини в чатах, більше часу на продажі." />
-    <meta name="theme-color" content="#081323" />
-    <title>Vidkov — продажі не мають чекати</title>
+    <meta name="description" content="Vidkov — розумний автовідповідач для продавців на OLX. Відповідає покупцям, пам’ятає контекст і передає вам тільки важливе." />
+    <meta name="theme-color" content="#090a1a" />
+    <title>Vidkov — коли продажі не сплять</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main">До основного вмісту</a>
-    <div class="site-shell">
-      <header class="site-header" data-header>
-        <a class="brand" href="#top" aria-label="Vidkov — на головну">
-          <svg class="brand-mark" width="31" height="22" viewBox="0 0 31 22" aria-hidden="true">
-            <path d="M2 3.25 10.6 18 18.05 3.25l-7.45 8.57L2 3.25Z" fill="currentColor" />
-          </svg>
-          <span>vidkov</span>
-        </a>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>
-          <span class="sr-only">Відкрити меню</span>
-          <span></span><span></span>
-        </button>
+    <header class="site-header" data-header>
+      <a class="brand" href="./" aria-label="Vidkov — на головну">
+        <svg class="brand-mark" viewBox="0 0 38 28" aria-hidden="true"><path d="M3 4 13.1 24 22.3 4l-9.2 11.4L3 4Z" fill="currentColor"/><path d="M20.8 4 30.4 24 35 14.2 30 4Z" fill="currentColor" opacity=".5"/></svg>
+        <span>vidkov</span>
+      </a>
 
-        <nav class="site-nav" id="site-navigation" aria-label="Основна навігація" data-menu>
-          <a href="#why">Як це працює</a>
-          <a href="#control">Можливості</a>
-          <a href="#pricing">Тарифи</a>
-          <a href="#questions">Питання</a>
-          <div class="nav-actions">
-            <a class="nav-login" href="https://vidkov.com/login">Увійти</a>
-            <a class="button button-small" href="https://vidkov.com/register">Спробувати безкоштовно <span aria-hidden="true">↗</span></a>
-          </div>
-        </nav>
-      </header>
+      <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-toggle>
+        <span class="sr-only">Відкрити меню</span><span></span><span></span>
+      </button>
 
-      <main id="main">
-        <section class="hero" id="top" aria-labelledby="hero-title">
-          <div class="hero-photo" aria-hidden="true"></div>
-          <div class="hero-noise" aria-hidden="true"></div>
-          <div class="container hero-grid">
-            <div class="hero-copy reveal">
-              <p class="eyebrow"><span class="eyebrow-pulse"></span> для продавців на OLX</p>
-              <h1 id="hero-title">Продажі<br /><em>не мають</em><br />чекати.</h1>
-              <p class="hero-lede">Vidkov відповідає покупцям, пам’ятає контекст та залишає вам лише ті рішення, де справді потрібна людина.</p>
-              <div class="hero-actions">
-                <a class="button button-primary" href="https://vidkov.com/register">Почати без картки <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="#why">Подивитися в роботі <span aria-hidden="true">↓</span></a>
-              </div>
-              <div class="proof-line" aria-label="Переваги безкоштовного старту">
-                <span>10 відповідей</span><i></i><span>1 оголошення</span><i></i><span>без картки</span>
-              </div>
-            </div>
-
-            <div class="hero-console reveal reveal-delay" aria-label="Приклад інтерфейсу Vidkov">
-              <div class="console-topbar">
-                <span class="live-pill"><b></b> онлайн</span>
-                <span class="console-name">Чати продавця</span>
-                <span class="console-more">•••</span>
-              </div>
-              <div class="console-body">
-                <aside class="chat-list" aria-hidden="true">
-                  <div class="chat-list-title">Непрочитані <b>3</b></div>
-                  <div class="chat-preview active"><span class="avatar avatar-orange">О</span><span><b>Олена</b><small>А коробка є?</small></span><time>зараз</time></div>
-                  <div class="chat-preview"><span class="avatar avatar-violet">М</span><span><b>Максим</b><small>Як швидко відправите?</small></span><time>12:42</time></div>
-                  <div class="chat-preview"><span class="avatar avatar-blue">А</span><span><b>Андрій</b><small>Дякую, оформляю</small></span><time>11:18</time></div>
-                </aside>
-                <div class="dialogue">
-                  <div class="dialogue-title"><span class="avatar avatar-orange">О</span><span><b>Олена</b><small>Оголошення: AirPods Pro</small></span><span class="status-dot"></span></div>
-                  <div class="message-flow">
-                    <div class="bubble incoming">Добрий вечір, товар ще в наявності?</div>
-                    <div class="ai-label"><span>✦</span> Vidkov відповідає</div>
-                    <div class="bubble outgoing">Добрий вечір! Так, AirPods у наявності. Комплект повний — кейс, кабель і коробка.</div>
-                    <div class="bubble incoming">А коробка є?</div>
-                    <div class="typing"><span></span><span></span><span></span></div>
-                  </div>
-                  <div class="composer"><span>Відповідь готується за даними оголошення</span><b>✦</b></div>
-                </div>
-              </div>
-              <div class="signal-track" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="console-note"><span>✦</span> відповідь за 3 секунди</div>
-            </div>
-          </div>
-          <div class="hero-bottom container"><span>ПРОДАВЕЦЬ → VIDKOV → ПОКУПЕЦЬ</span><span>ПРАЦЮЄ, КОЛИ ВИ ЗАЙНЯТІ</span></div>
-        </section>
-
-        <section class="section intro" id="why" aria-labelledby="intro-title">
-          <div class="container">
-            <div class="section-kicker"><span>01</span> Щоденний ритм продажів</div>
-            <div class="intro-layout">
-              <h2 id="intro-title">Покупець пише<br />один раз.<br /><span>Відповідь уже є.</span></h2>
-              <div class="intro-side">
-                <p>Найкращий момент для продажу — поки людина ще в чаті. Vidkov прибирає паузу між питанням і відповіддю, не забираючи у вас контроль.</p>
-                <a class="text-link dark-link" href="https://vidkov.com/features">Усі можливості <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <div class="flow-strip" aria-label="Схема роботи Vidkov">
-              <article class="flow-card flow-card-one"><span class="flow-no">01</span><span class="flow-icon">⌁</span><h3>Оголошення<br />стає джерелом</h3><p>Бот читає опис, фото й умови продажу.</p></article>
-              <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 144 44"><path d="M1 22h134M123 8l14 14-14 14" /></svg></div>
-              <article class="flow-card flow-card-two"><span class="flow-no">02</span><span class="flow-icon">✦</span><h3>Vidkov тримає<br />діалог</h3><p>Відповідає по суті й пам’ятає розмову.</p></article>
-              <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 144 44"><path d="M1 22h134M123 8l14 14-14 14" /></svg></div>
-              <article class="flow-card flow-card-three"><span class="flow-no">03</span><span class="flow-icon">↗</span><h3>Ви долучаєтесь<br />в потрібний момент</h3><p>Торг, знижки та винятки приходять у Telegram.</p></article>
-            </div>
-          </div>
-        </section>
-
-        <section class="section control-section" id="control" aria-labelledby="control-title">
-          <div class="container control-grid">
-            <div class="control-copy reveal">
-              <div class="section-kicker light"><span>02</span> Контроль залишається у вас</div>
-              <h2 id="control-title">Не робить вигляд,<br />що він <em>ви.</em></h2>
-              <p>Vidkov бере на себе повторюване — наявність, комплект, доставку, стан товару. Якщо відповідь потребує рішення, він не фантазує, а кличе вас.</p>
-              <a class="button button-secondary" href="https://vidkov.com/register">Перевірити на своєму оголошенні <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="control-cards reveal reveal-delay">
-              <article class="feature-card feature-card-wide">
-                <div><span class="feature-icon">↯</span><p class="feature-overline">Швидка реакція</p><h3>Відповідає, поки<br />покупець у чаті</h3></div>
-                <div class="reply-timing"><span>Питання</span><b>00:00</b><i></i><span>Відповідь</span><b>00:03</b></div>
-              </article>
-              <article class="feature-card feature-card-compact"><span class="feature-icon">◎</span><p class="feature-overline">Живий контекст</p><h3>Пам’ятає<br />деталі діалогу</h3><div class="context-lines"><span></span><span></span><span></span></div></article>
-              <article class="feature-card feature-card-compact warm"><span class="feature-icon">⌁</span><p class="feature-overline">Спокійний фолоу-ап</p><h3>Повертає<br />інтерес без тиску</h3><div class="followup-message">Ще актуально?</div></article>
-            </div>
-          </div>
-        </section>
-
-        <section class="section quote-section" aria-labelledby="quote-title">
-          <div class="container quote-layout">
-            <p class="quote-mark" aria-hidden="true">“</p>
-            <blockquote id="quote-title">Я більше не відкриваю OLX кожні десять хвилин. Звичайне бот закриває сам, а важливе відразу приходить окремо.</blockquote>
-            <div class="quote-meta"><span class="avatar avatar-dark">Д</span><span><b>Денис, продавець техніки</b><small>відгук користувача Vidkov</small></span><div class="quote-nav"><button type="button" aria-label="Попередній відгук">←</button><button type="button" aria-label="Наступний відгук">→</button></div></div>
-          </div>
-        </section>
-
-        <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
-          <div class="container">
-            <div class="pricing-heading">
-              <div><div class="section-kicker"><span>03</span> Зрозуміло з першого дня</div><h2 id="pricing-title">Почніть із потрібного<br />вам <em>темпу.</em></h2></div>
-              <p>Змінюйте тариф, коли продажів стане більше. Почати можна без картки та з одним оголошенням.</p>
-            </div>
-            <div class="price-grid">
-              <article class="price-card"><p class="price-label">Вільний старт</p><h3>Безкоштовний</h3><p class="price"><b>0</b> грн <span>/ міс</span></p><ul><li>10 відповідей на місяць</li><li>1 акаунт, 1 оголошення</li><li>Режим підтвердження</li></ul><a class="card-link" href="https://vidkov.com/register">Спробувати <span>↗</span></a></article>
-              <article class="price-card featured"><span class="most-popular">найчастіший вибір</span><p class="price-label">Коли оголошень багато</p><h3>Про</h3><p class="price"><b>450</b> грн <span>/ міс</span></p><ul><li>250 відповідей на місяць</li><li>До 5 акаунтів та 50 оголошень</li><li>Автовідповіді й нагадування</li></ul><a class="card-link" href="https://vidkov.com/register?plan=pro">Обрати Про <span>↗</span></a></article>
-              <article class="price-card"><p class="price-label">Для великого потоку</p><h3>Бізнес</h3><p class="price"><b>3 000</b> грн <span>/ міс</span></p><ul><li>2 000 відповідей на місяць</li><li>До 50 акаунтів</li><li>Усі можливості Vidkov</li></ul><a class="card-link" href="https://vidkov.com/register?plan=business">Обрати Бізнес <span>↗</span></a></article>
-            </div>
-            <p class="pricing-footnote">Є також Старт за 250 грн і Магазин за 1 200 грн. <a href="https://vidkov.com/pricing">Порівняти всі тарифи ↗</a></p>
-          </div>
-        </section>
-
-        <section class="section faq" id="questions" aria-labelledby="faq-title">
-          <div class="container faq-layout">
-            <div><div class="section-kicker"><span>04</span> Важливе перед стартом</div><h2 id="faq-title">Питання,<br /><em>які ставлять.</em></h2></div>
-            <div class="faq-list">
-              <details open><summary>Чи безпечно давати доступ до свого OLX?<span>+</span></summary><p>Vidkov працює через офіційний API OLX. Ви підключаєте лише ті акаунти й оголошення, з якими хочете працювати.</p></details>
-              <details><summary>А якщо бот напише покупцю щось не те?<span>+</span></summary><p>Ви самі обираєте режим роботи. У важливих або нестандартних ситуаціях Vidkov надсилає питання вам, а не вигадує відповідь.</p></details>
-              <details><summary>Чи можна спочатку спробувати без оплати?<span>+</span></summary><p>Так. Безкоштовний старт дає 10 відповідей, одне оголошення та не потребує картки.</p></details>
-              <a class="text-link dark-link faq-all" href="https://vidkov.com/faq">Усі питання й відповіді <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </section>
-
-        <section class="closing-cta" aria-labelledby="closing-title">
-          <div class="container closing-inner">
-            <p class="eyebrow"><span class="eyebrow-pulse"></span> безкоштовний старт</p>
-            <h2 id="closing-title">Дайте продажам<br /><em>рухатися далі.</em></h2>
-            <p>Під’єднайте перше оголошення та подивіться, як виглядає робочий вечір без нескінченних чатів.</p>
-            <a class="button button-primary light-button" href="https://vidkov.com/register">Створити акаунт <span aria-hidden="true">↗</span></a>
-            <div class="cta-orbit" aria-hidden="true"><span>ВІДПОВІДАЄ</span><i></i><span>ПАМ’ЯТАЄ</span><i></i><span>ПЕРЕДАЄ ВАМ</span></div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container footer-top">
-          <a class="brand footer-brand" href="#top" aria-label="Vidkov — на головну"><svg class="brand-mark" width="31" height="22" viewBox="0 0 31 22" aria-hidden="true"><path d="M2 3.25 10.6 18 18.05 3.25l-7.45 8.57L2 3.25Z" fill="currentColor" /></svg><span>vidkov</span></a>
-          <p>Автовідповідач для продавців на OLX.<br />Рішення лишаються за вами.</p>
-          <div class="footer-links"><a href="https://vidkov.com/features">Можливості</a><a href="https://vidkov.com/pricing">Тарифи</a><a href="https://vidkov.com/faq">Питання</a><a href="https://t.me/vidkovsupport_bot">Підтримка ↗</a></div>
+      <nav class="site-nav" id="site-menu" aria-label="Основна навігація" data-menu>
+        <a href="features/">Можливості</a>
+        <a href="#how">Як це працює</a>
+        <a href="pricing/">Тарифи</a>
+        <a href="faq/">Питання</a>
+        <a href="blog/">Блог</a>
+        <div class="nav-actions">
+          <a class="nav-login" href="https://vidkov.com/login">Увійти</a>
+          <a class="button button-small" href="https://vidkov.com/register">Створити акаунт <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="container footer-bottom"><span>© <span data-year></span> Vidkov</span><span>Vidkov не пов’язаний із OLX Group.</span><a href="https://vidkov.com/privacy">Конфіденційність</a><a href="https://vidkov.com/terms">Умови</a></div>
-      </footer>
-    </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-dark" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="hero-copy reveal">
+            <p class="eyebrow eyebrow-light"><span class="signal-dot"></span> для продавців на OLX</p>
+            <h1 id="hero-title">Коли продажі<br /><em>не сплять,</em><br />ви — можете.</h1>
+            <p class="hero-lede">Vidkov веде переписку з покупцями, поки ви займаєтесь справою. У вас — контроль. У нього — швидка відповідь.</p>
+            <div class="hero-actions">
+              <a class="button button-lime" href="https://vidkov.com/register">Спробувати безкоштовно <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#how"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 4l6 6-6 6" /></svg> Як це працює</a>
+            </div>
+            <div class="hero-proof">
+              <span><b>10</b> перших відповідей</span><i></i><span>Без картки</span><i></i><span>Старт за хвилину</span>
+            </div>
+          </div>
+
+          <aside class="hero-notification reveal reveal-delay" aria-label="Приклад відповіді Vidkov">
+            <div class="notification-top"><span class="small-logo">V</span><span>VIDKOV <small>щойно</small></span><b>×</b></div>
+            <p>Покупець питає про<br /><strong>наявність товару</strong></p>
+            <div class="notification-answer"><span class="spark">✦</span><span>Відповідь уже надіслано<br /><small>за даними оголошення</small></span><b>03 с</b></div>
+          </aside>
+        </div>
+        <div class="container hero-footer">
+          <p>ВИ → ЗАЙНЯТІ СПРАВОЮ <span></span> VIDKOV → У ЧАТІ</p>
+          <a href="#workflow" class="scroll-prompt">прокрутіть, щоб побачити ритм <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="intro-section" id="workflow" aria-labelledby="intro-title">
+        <div class="container split-intro">
+          <div class="section-label"><span>01</span> ТИМ ЧАСОМ У ЧАТІ</div>
+          <div>
+            <h2 id="intro-title">Покупець не чекає.<br /><span>І не йде до іншого продавця.</span></h2>
+            <p class="intro-copy">У продажах відповідь «трохи пізніше» часто означає «ніколи». Vidkov забирає паузу з розмови: читає ваше оголошення, розуміє запит і відповідає в людському темпі.</p>
+          </div>
+        </div>
+        <div class="container metric-ribbon" aria-label="Переваги Vidkov">
+          <div><b>24 / 7</b><span>на зв’язку з покупцями</span></div>
+          <div><b>03 сек</b><span>середня реакція у чаті</span></div>
+          <div><b>0</b><span>вигаданих фактів про товар</span></div>
+        </div>
+      </section>
+
+      <section class="control-stage section-dark" id="how" aria-labelledby="how-title">
+        <div class="container stage-heading">
+          <div class="section-label section-label-light"><span>02</span> ЯК ЦЕ ПРАЦЮЄ</div>
+          <h2 id="how-title">Ваші дані — його<br /><em>впевнені відповіді.</em></h2>
+          <p>Не універсальний чат-бот, а асистент, який знає саме ваш товар, умови й спосіб доставки.</p>
+        </div>
+
+        <div class="container control-board reveal">
+          <div class="board-sidebar">
+            <div class="board-brand"><span class="small-logo">V</span> vidkov</div>
+            <p>Ваші оголошення</p>
+            <button class="listing-item active" type="button" data-listing="airpods"><span class="listing-thumb airpods"></span><span>AirPods Pro 2<small>активний діалог</small></span><b>3</b></button>
+            <button class="listing-item" type="button" data-listing="camera"><span class="listing-thumb camera"></span><span>Fujifilm X-T30<small>11 питань сьогодні</small></span></button>
+            <button class="listing-item" type="button" data-listing="chair"><span class="listing-thumb chair"></span><span>Крісло Herman<small>чекає на покупця</small></span></button>
+            <div class="board-sidebar-bottom"><span class="online-dot"></span> Асистент активний</div>
+          </div>
+          <div class="board-main">
+            <div class="board-topbar"><div><span class="status-orb"></span><strong data-board-title>AirPods Pro 2</strong><small>Оголошення читається Vidkov</small></div><button type="button" aria-label="Більше дій">•••</button></div>
+            <div class="board-conversation" data-board-conversation>
+              <div class="chat-bubble buyer">Добрий день! Підкажіть, навушники ще є?</div>
+              <div class="ai-process"><i></i><span>VIDKOV ЗНАХОДИТЬ ВІДПОВІДЬ</span></div>
+              <div class="chat-bubble assistant">Вітаю! Так, AirPods Pro 2 в наявності. Комплект повний: кейс, кабель і коробка.</div>
+              <div class="chat-bubble buyer">А шумозаглушення працює?</div>
+              <div class="chat-bubble assistant typing-answer"><span></span><span></span><span></span></div>
+            </div>
+            <div class="board-input"><span>Vidkov готує відповідь…</span><button type="button" aria-label="Надіслати"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 14-7-4 14-3.3-5.2L3 10Z" /></svg></button></div>
+          </div>
+          <div class="board-insight"><span class="insight-kicker">ДЖЕРЕЛА ВІДПОВІДІ</span><div class="source-item"><i class="source-icon doc-icon"></i><span><b>Опис товару</b><small>Повний комплект, новий стан</small></span><em>✓</em></div><div class="source-item"><i class="source-icon box-icon"></i><span><b>Умови доставки</b><small>OLX Доставка / Нова пошта</small></span><em>✓</em></div><div class="source-item"><i class="source-icon chat-icon"></i><span><b>Контекст розмови</b><small>Покупець уже питав про колір</small></span><em>✓</em></div><div class="insight-note"><span>✦</span> Відповідає лише на те, що знає.</div></div>
+        </div>
+      </section>
+
+      <section class="service-section" aria-labelledby="service-title">
+        <div class="container service-intro">
+          <div><p class="section-label"><span>03</span> НЕ ВІДБИРАЄ КЕРМО</p><h2 id="service-title">Наче найкращий<br />продавець у вашій<br /><em>команді.</em></h2></div>
+          <p>Він не прикидається вами і не обіцяє зайвого. Рутина — на ньому. Торг, нестандартні запити чи рішення — одразу вам у Telegram.</p>
+        </div>
+        <div class="container feature-grid">
+          <article class="feature-panel feature-violet reveal"><span class="feature-number">01</span><div class="feature-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 11h24v16H18l-7 6v-6H8z"/><path d="M14 18h12M14 22h7"/></svg></div><h3>Веде звичайні<br />питання</h3><p>Наявність, комплект, стан, доставка — відповіді на те, що вже є у вашому оголошенні.</p><div class="feature-message"><span>Покупець</span><p>Чи є післяплата?</p><b>Відповідь уже тут</b></div></article>
+          <article class="feature-panel feature-ink reveal reveal-delay"><span class="feature-number">02</span><div class="feature-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12"/><path d="M20 13v8l5 3"/></svg></div><h3>Не губить<br />контекст</h3><p>Пам’ятає, про який товар і деталь вже говорили. Людині не доводиться починати спочатку.</p><div class="memory-arc"><span>Опис</span><i></i><span>Діалог</span><i></i><strong>Відповідь</strong></div></article>
+          <article class="feature-panel feature-lime reveal reveal-delay-2"><span class="feature-number">03</span><div class="feature-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v23M11 18l9 9 9-9"/><path d="M7 34h26"/></svg></div><h3>Передає вам<br />важливе</h3><p>Хочуть знижку, просять резерв чи ставлять нестандартне питання — Vidkov покличе вас.</p><div class="telegram-alert"><span class="telegram-plane">↗</span><span><b>Потрібне рішення</b><small>Покупець просить знижку</small></span></div></article>
+        </div>
+        <div class="container service-link-row"><a class="arrow-link" href="features/">Подивитися всі можливості <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="photo-story section-dark" aria-labelledby="story-title">
+        <div class="photo-story-image" aria-hidden="true"></div>
+        <div class="container photo-story-content"><p class="eyebrow eyebrow-light"><span class="signal-dot"></span> ПРОДАЖІ ПІСЛЯ 18:00</p><h2 id="story-title">Ваш вечір —<br /><em>ваш.</em></h2><p>Поки ви збираєте замовлення, вечеряєте чи просто не хочете знову відкривати OLX — Vidkov уже в чаті.</p><a class="button button-light" href="https://vidkov.com/register">Підключити перше оголошення <span aria-hidden="true">↗</span></a></div>
+        <div class="floating-reply"><span>21:47</span><p>Добрий вечір! Відправляємо OLX Доставкою вже завтра.</p><b>Відповів Vidkov <i></i></b></div>
+      </section>
+
+      <section class="pricing-preview" aria-labelledby="pricing-title">
+        <div class="container pricing-heading"><div><p class="section-label"><span>04</span> БЕЗ СЮРПРИЗІВ</p><h2 id="pricing-title">Починайте з малого.<br /><em>Ростіть у своєму темпі.</em></h2></div><p>Перші 10 відповідей — безкоштовно. Далі вибираєте той обсяг, який справді потрібен вашим продажам.</p></div>
+        <div class="container price-grid">
+          <article class="price-card"><p>Спробувати</p><h3>Безкоштовний</h3><div class="price"><b>0</b><span>грн / міс</span></div><ul><li>10 відповідей на місяць</li><li>1 оголошення</li><li>Режим підтвердження</li></ul><a href="https://vidkov.com/register">Почати <span>↗</span></a></article>
+          <article class="price-card price-card-featured"><span class="price-badge">найчастіший вибір</span><p>Для стабільних продажів</p><h3>Про</h3><div class="price"><b>450</b><span>грн / міс</span></div><ul><li>250 відповідей на місяць</li><li>До 50 оголошень</li><li>Автовідповіді й нагадування</li></ul><a class="button button-lime" href="https://vidkov.com/register?plan=pro">Обрати Про <span>↗</span></a></article>
+          <article class="price-card"><p>Для команди</p><h3>Бізнес</h3><div class="price"><b>3 000</b><span>грн / міс</span></div><ul><li>2 000 відповідей на місяць</li><li>До 50 акаунтів</li><li>Усі можливості Vidkov</li></ul><a href="https://vidkov.com/register?plan=business">Обрати Бізнес <span>↗</span></a></article>
+        </div>
+        <div class="container pricing-footer"><p>Потрібно щось між ними? Є Старт і Магазин.</p><a class="arrow-link" href="pricing/">Порівняти всі тарифи <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <div class="container reviews-layout"><div><p class="section-label section-label-light"><span>05</span> ЗВІЛЬНИТИ ГОЛОВУ</p><h2 id="reviews-title">Не треба бути<br /><em>в чаті, щоб</em><br />бути в продажах.</h2></div><figure class="quote-card"><div class="quote-stars" aria-label="5 з 5">★★★★★</div><blockquote>«Після запуску Vidkov я перестав підскакувати від кожного повідомлення. Звичайні питання він закриває сам, а якщо хтось торгується — одразу бачу це в Telegram.»</blockquote><figcaption><span class="quote-avatar">Д</span><span><b>Денис</b><small>продає техніку на OLX</small></span></figcaption></figure></div>
+      </section>
+
+      <section class="faq-preview" aria-labelledby="faq-title">
+        <div class="container faq-layout"><div><p class="section-label"><span>06</span> ПЕРЕД СТАРТОМ</p><h2 id="faq-title">Запитання,<br /><em>які виникають.</em></h2></div><div class="faq-list"><details open><summary>Чи безпечно давати доступ до OLX?<span></span></summary><p>Так. Vidkov працює через офіційний API OLX. Ви підключаєте лише ті акаунти й оголошення, якими хочете керувати.</p></details><details><summary>А якщо бот не знає відповіді?<span></span></summary><p>Він не вигадує. Замість цього передає питання вам — із повним контекстом розмови.</p></details><details><summary>Чи можна спробувати без оплати?<span></span></summary><p>Так. Безкоштовний старт дає 10 відповідей, одне оголошення та не потребує картки.</p></details><a class="arrow-link" href="faq/">Усі питання й відповіді <span aria-hidden="true">↗</span></a></div></div>
+      </section>
+
+      <section class="closing section-dark" aria-labelledby="closing-title"><div class="closing-orbit" aria-hidden="true"><span>ВІДПОВІДАЄ</span><i></i><span>ПАМ’ЯТАЄ</span><i></i><span>ПЕРЕДАЄ ВАМ</span><i></i></div><div class="container closing-content"><p class="eyebrow eyebrow-light"><span class="signal-dot"></span> ПЕРШЕ ОГОЛОШЕННЯ — ЗА ХВИЛИНУ</p><h2 id="closing-title">Дайте продажам<br /><em>відповідь.</em></h2><p>Під’єднайте оголошення, і Vidkov покаже, як виглядає робочий день без нескінченних переписок.</p><a class="button button-lime" href="https://vidkov.com/register">Створити акаунт <span aria-hidden="true">↗</span></a></div></section>
+    </main>
+
+    <footer class="site-footer section-dark"><div class="container footer-grid"><div><a class="brand footer-brand" href="./"><svg class="brand-mark" viewBox="0 0 38 28" aria-hidden="true"><path d="M3 4 13.1 24 22.3 4l-9.2 11.4L3 4Z" fill="currentColor"/><path d="M20.8 4 30.4 24 35 14.2 30 4Z" fill="currentColor" opacity=".5"/></svg><span>vidkov</span></a><p>Розумний асистент для<br />продавців на OLX.</p></div><div><p class="footer-heading">Продукт</p><a href="features/">Можливості</a><a href="pricing/">Тарифи</a><a href="faq/">Питання</a><a href="blog/">Блог</a></div><div><p class="footer-heading">Зв’язок</p><a href="https://t.me/vidkovsupport_bot">Підтримка ↗</a><a href="https://t.me/vidkov_bot">Telegram-бот ↗</a><a href="https://t.me/vidkovolx">Канал у Telegram ↗</a></div><div><p class="footer-heading">Мова</p><a href="./" aria-current="page">Українська</a><a href="https://vidkov.com/ru/">Русский</a><a href="https://vidkov.com/en/">English</a></div></div><div class="container footer-bottom"><span>© <span data-year></span> Vidkov</span><span>Vidkov не пов’язаний із OLX Group.</span><a href="https://vidkov.com/privacy">Конфіденційність</a><a href="https://vidkov.com/terms">Умови</a></div></footer>
     <script src="script.js"></script>
   </body>
 </html>
